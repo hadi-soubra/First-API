@@ -32,3 +32,6 @@
 /home/hadi/holder/InMind/First-API/First-API/obj/Debug/net10.0/First-API.pdb
 /home/hadi/holder/InMind/First-API/First-API/obj/Debug/net10.0/First-API.genruntimeconfig.cache
 /home/hadi/holder/InMind/First-API/First-API/obj/Debug/net10.0/ref/First-API.dll
+/home/hadi/holder/InMind/First-API/First-API/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/hadi/holder/InMind/First-API/First-API/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/hadi/holder/InMind/First-API/First-API/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll

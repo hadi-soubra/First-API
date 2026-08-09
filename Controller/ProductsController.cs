@@ -149,7 +149,8 @@ namespace First_API.Controllers
 
         // 7. Upload image
         [HttpPost("{id}/image")]
-        public IActionResult UploadImage([FromRoute] Guid id, [FromForm] IFormFile file)
+        [Consumes("multipart/form-data")]
+        public IActionResult UploadImage([FromRoute] Guid id, IFormFile file)
         {
             var product = FakeWarehouseStore.Products.FirstOrDefault(p => p.Id == id);
 
