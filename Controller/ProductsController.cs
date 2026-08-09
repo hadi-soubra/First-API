@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using First_API.Models;
 using First_API.Data;
 using First_API.Contracts;
+using First_API.Services;
 
 namespace First_API.Controllers
 {
@@ -9,6 +10,13 @@ namespace First_API.Controllers
     [Route("api/products")]
     public class ProductsController : ControllerBase
     {
+        private readonly SupplierService _supplierService;
+
+        public ProductsController(SupplierService supplierService)
+        {
+            _supplierService = supplierService;
+        }
+
         // 1. Get all products
         [HttpGet]
         public IActionResult GetAll([FromQuery] bool onlyAvailable = false)
@@ -214,6 +222,35 @@ namespace First_API.Controllers
             var formattedDate = DateTime.Now.ToString("F", culture);
 
             return Ok(new { serverTime = formattedDate, language = culture.Name });
+        }
+
+        // 10. Assign supplier to product
+        [HttpPost("{id}/assign-supplier/{supplierId}")]
+        public IActionResult AssignSupplier([FromRoute] Guid id, [FromRoute] Guid supplierId)
+        {
+            var product = FakeWarehouseStore.Products.FirstOrDefault(p => p.Id == id);
+
+            if (product == null)
+            {
+                return NotFound("Product not found.");
+            }
+
+            if (product.IsArchived)
+            {
+                return BadRequest("Cannot assign a supplier to an archived product.");
+            }
+
+            var supplier = _supplierService.GetById(supplierId);
+
+            if (supplier == null)
+            {
+                return NotFound("Supplier not found.");
+            }
+
+            product.SupplierName = supplier.Name;
+            product.LastUpdatedAt = DateTime.UtcNow;
+
+            return Ok(product);
         }
     }
 }
