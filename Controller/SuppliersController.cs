@@ -39,7 +39,7 @@ namespace First_API.Controllers
         public IActionResult Create([FromBody] CreateSupplierRequest request)
         {
             var supplier = _supplierService.Create(request);
-            return CreatedAtAction(nameof(GetById), new { id = supplier.Id }, supplier);
+            return CreatedAtAction(nameof(GetById), new { id = supplier.SupplierId }, supplier);
         }
 
         [HttpDelete("{id}")]
