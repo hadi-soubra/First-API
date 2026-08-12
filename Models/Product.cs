@@ -9,8 +9,13 @@ namespace First_API.Models {
         public int QuantityInStock { get; set; }
         public string SupplierName { get; set; }
         public DateTime? ExpiryDate { get; set; }
-        public bool IsArchived  { get; set; }
+        public bool IsArchived { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime LastUpdatedAt { get; set; }
+
+        public Guid? SupplierId { get; set; }
+        public Supplier? Supplier { get; set; }
+
+        public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
     }
 }

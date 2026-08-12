@@ -14,14 +14,14 @@ namespace First_API.Services
 
         public Supplier? GetById(Guid id)
         {
-            return _suppliers.FirstOrDefault(s => s.Id == id);
+            return _suppliers.FirstOrDefault(s => s.SupplierId == id);
         }
 
         public Supplier Create(CreateSupplierRequest request)
         {
             var supplier = new Supplier
             {
-                Id = Guid.NewGuid(),
+                SupplierId = Guid.NewGuid(),
                 Name = request.Name,
                 Country = request.Country,
                 ContactEmail = request.ContactEmail,
@@ -36,7 +36,7 @@ namespace First_API.Services
 
         public bool Deactivate(Guid id)
         {
-            var supplier = _suppliers.FirstOrDefault(s => s.Id == id);
+            var supplier = _suppliers.FirstOrDefault(s => s.SupplierId == id);
 
             if (supplier == null)
             {
